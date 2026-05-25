@@ -1,0 +1,63 @@
+---
+title: "99_Run_All"
+author: ""
+date: "`r format(Sys.time(), '%d %B %Y')`"
+output:
+  rmarkdown::html_document:
+    toc: TRUE
+---
+
+
+# Install/Load dependencies
+```{r, echo=TRUE, message=FALSE, Loading_Dependencies_99}
+# Load dependencies:
+library(here)
+library(rmarkdown)
+```
+
+```{r Run_all, include=FALSE}
+
+core_files <- c(
+  "Monocle3.R",
+  "Monocle3_3D.R",
+  "scoringPlot.R",
+  "scoringPlot_3D.R",
+  "matrisome_mix.R",
+  "mix_husiscore.R",
+  "matrisome.R"
+)
+
+for (f in core_files) {
+
+  file_path <- here("MainLoop", f)
+
+  message("Running: ", f)
+
+  if (grepl("\\.Rmd$", f)) {
+
+    rmarkdown::render(
+      file_path,
+      output_format = html_document(
+        html_preview = TRUE,
+        toc = TRUE
+      ),
+      output_dir = here("Output")
+    )
+
+  } else if (grepl("\\.R$", f)) {
+
+    source(file_path)
+  }
+}
+
+```
+
+
+
+
+### Session information
+```{r session_info_99}
+sessionInfo()
+```
+
+This document was processed on: `r Sys.Date()`.
